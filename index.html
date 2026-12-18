@@ -90,7 +90,7 @@
                 <div>
                     <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">Kalkulator Impact Rain Fade</h1>
                     <p class="text-xs sm:text-sm text-slate-500 dark:text-grafana-muted">
-                        Monitoring Penurunan Traffic Antena Satelit &bull; <span class="font-medium text-grafana-blue"></span>
+                        Monitoring Penurunan Traffic Antena Satelit
                     </p>
                 </div>
             </div>
@@ -102,13 +102,13 @@
                     id="themeToggle"
                     onclick="toggleTheme()"
                     title="Ganti Tema Terang / Gelap"
-                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border text-slate-700 dark:text-grafana-text hover:bg-slate-50 dark:hover:bg-grafana-panelHover transition-colors shadow-sm"
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border text-slate-700 dark:text-grafana-text hover:bg-slate-50 dark:hover:bg-grafana-panelHover transition-colors shadow-sm cursor-pointer"
                 >
-                    <!-- Ikon Matahari (tampil di Dark Mode untuk pindah ke Light) -->
+                    <!-- Ikon Matahari -->
                     <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
                     </svg>
-                    <!-- Ikon Bulan (tampil di Light Mode untuk pindah ke Dark) -->
+                    <!-- Ikon Bulan -->
                     <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-600 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                     </svg>
@@ -116,7 +116,7 @@
                 </button>
 
                 <div id="statusBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-grafana-red/15 text-grafana-red border border-grafana-red/30">
-                    <span class="w-2 h-2 rounded-full bg-grafana-red animate-pulse"></span>
+                    <span id="statusDot" class="w-2 h-2 rounded-full bg-grafana-red animate-pulse"></span>
                     <span id="statusText">Impact Tinggi</span>
                 </div>
             </div>
@@ -125,7 +125,7 @@
         <!-- Grid Layout Utama -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
             
-            <!-- Kolom Kiri: Panel Input (5 kolom di layar besar) -->
+            <!-- Kolom Kiri: Panel Input -->
             <div class="lg:col-span-5 flex flex-col gap-5">
                 
                 <!-- Panel Form Input -->
@@ -197,7 +197,7 @@
                                     type="button" 
                                     id="btnDecimal"
                                     onclick="setConversion(1000)"
-                                    class="px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white"
+                                    class="px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white cursor-pointer"
                                 >
                                     <span class="font-semibold">Desimal Jaringan</span>
                                     <span class="font-mono text-[10px] opacity-80">1 Gb/s = 1.000 Mb/s</span>
@@ -206,7 +206,7 @@
                                     type="button" 
                                     id="btnBinary"
                                     onclick="setConversion(1024)"
-                                    class="px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted hover:border-slate-400 dark:hover:border-grafana-muted"
+                                    class="px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted hover:border-slate-400 dark:hover:border-grafana-muted cursor-pointer"
                                 >
                                     <span class="font-semibold">Biner</span>
                                     <span class="font-mono text-[10px] opacity-80">1 Gb/s = 1.024 Mb/s</span>
@@ -220,7 +220,7 @@
                         <button 
                             type="button" 
                             onclick="resetCalculator()"
-                            class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-100 dark:bg-grafana-bg hover:bg-slate-200 dark:hover:bg-grafana-panelHover border border-slate-300 dark:border-grafana-border text-sm font-medium text-slate-700 dark:text-grafana-text transition-colors active:scale-[0.98]"
+                            class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-100 dark:bg-grafana-bg hover:bg-slate-200 dark:hover:bg-grafana-panelHover border border-slate-300 dark:border-grafana-border text-sm font-medium text-slate-700 dark:text-grafana-text transition-colors active:scale-[0.98] cursor-pointer"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -230,7 +230,7 @@
                         <button 
                             type="button" 
                             onclick="copyReport()"
-                            class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-grafana-blue hover:bg-blue-500 text-sm font-semibold text-white transition-colors shadow-sm active:scale-[0.98]"
+                            class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-grafana-blue hover:bg-blue-500 text-sm font-semibold text-white transition-colors shadow-sm active:scale-[0.98] cursor-pointer"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
@@ -255,10 +255,10 @@
 
             </div>
 
-            <!-- Kolom Kanan: Panel Hasil & Visualisasi (7 kolom di layar besar) -->
+            <!-- Kolom Kanan: Panel Hasil & Visualisasi -->
             <div class="lg:col-span-7 flex flex-col gap-5">
                 
-                <!-- Kartu KPI Utama (Persentase Impact) -->
+                <!-- Kartu KPI Utama -->
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     
                     <!-- Impact / Penurunan (%) -->
@@ -367,7 +367,7 @@
 
         <!-- Footer -->
         <footer class="mt-8 pt-4 border-t border-slate-200 dark:border-grafana-border/60 text-center text-xs text-slate-500 dark:text-grafana-muted">
-            Satelit Monitoring Utility &bull; Kalkulator Impact Rain Fade Real-time &bull; <strong class="text-slate-700 dark:text-grafana-text"></strong>
+            Satelit Monitoring Utility &bull; Kalkulator Impact Rain Fade Real-time
         </footer>
     </div>
 
@@ -377,7 +377,7 @@
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-grafana-green" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
-            <span>Ringkasan laporan berhasil disalin!</span>
+            <span id="toastText">Ringkasan laporan berhasil disalin!</span>
         </div>
     </div>
 
@@ -386,9 +386,9 @@
 
     <!-- Logika JavaScript -->
     <script>
-        let conversionFactor = 1000; // Default: Desimal Jaringan (1 Gb/s = 1000 Mb/s)
+        let conversionFactor = 1000;
+        let toastTimer = null;
 
-        // Elemen DOM
         const elValBefore = document.getElementById('valBefore');
         const elUnitBefore = document.getElementById('unitBefore');
         const elValDuring = document.getElementById('valDuring');
@@ -405,6 +405,7 @@
         const elImpactAccent = document.getElementById('impactAccent');
 
         const elStatusBadge = document.getElementById('statusBadge');
+        const elStatusDot = document.getElementById('statusDot');
         const elStatusText = document.getElementById('statusText');
 
         const elBarBefore = document.getElementById('barBefore');
@@ -414,7 +415,6 @@
         const elBarDuringLabel = document.getElementById('barDuringLabel');
         const elBarDropText = document.getElementById('barDropText');
 
-        // Toggle Tema Terang / Gelap
         function toggleTheme() {
             const html = document.documentElement;
             const isDark = html.classList.toggle('dark');
@@ -440,38 +440,76 @@
             }
         }
 
-        // Format angka lokal Indonesia dengan presisi fleksibel
         function formatNumber(num, maxDecimals = 2) {
+            if (!Number.isFinite(num)) return '0';
             return num.toLocaleString('id-ID', {
                 minimumFractionDigits: 0,
                 maximumFractionDigits: maxDecimals
             });
         }
 
-        // Ganti standar konversi (1000 vs 1024)
         function setConversion(factor) {
             conversionFactor = factor;
             
             if (factor === 1000) {
-                elBtnDecimal.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white";
-                elBtnBinary.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted hover:border-slate-400 dark:hover:border-grafana-muted";
+                elBtnDecimal.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white cursor-pointer";
+                elBtnBinary.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted hover:border-slate-400 dark:hover:border-grafana-muted cursor-pointer";
                 elConversionLabel.textContent = "Basis 1000";
             } else {
-                elBtnBinary.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white";
-                elBtnDecimal.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted hover:border-slate-400 dark:hover:border-grafana-muted";
+                elBtnBinary.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white cursor-pointer";
+                elBtnDecimal.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted hover:border-slate-400 dark:hover:border-grafana-muted cursor-pointer";
                 elConversionLabel.textContent = "Basis 1024";
             }
 
             calculate();
         }
 
-        // Fungsi Kalkulasi Utama
-        function calculate() {
-            const rawBefore = parseFloat(elValBefore.value) || 0;
-            const rawDuring = parseFloat(elValDuring.value) || 0;
+        function updateStatusBadge(type, label) {
+            const styles = {
+                idle: {
+                    badge: 'bg-slate-200/80 dark:bg-grafana-panelHover text-slate-600 dark:text-grafana-muted border-slate-300 dark:border-grafana-border',
+                    dot: 'bg-slate-400',
+                    text: 'text-slate-600 dark:text-grafana-muted',
+                    accent: 'bg-slate-400'
+                },
+                ok: {
+                    badge: 'bg-emerald-500/15 text-emerald-700 dark:text-grafana-green border-emerald-500/30',
+                    dot: 'bg-emerald-500 dark:bg-grafana-green',
+                    text: 'text-emerald-600 dark:text-grafana-green',
+                    accent: 'bg-grafana-green'
+                },
+                warn: {
+                    badge: 'bg-amber-500/15 text-amber-700 dark:text-grafana-orange border-amber-500/30',
+                    dot: 'bg-amber-500 dark:bg-grafana-orange animate-pulse',
+                    text: 'text-amber-600 dark:text-grafana-orange',
+                    accent: 'bg-grafana-orange'
+                },
+                high: {
+                    badge: 'bg-rose-500/15 text-rose-700 dark:text-grafana-red border-rose-500/30',
+                    dot: 'bg-rose-500 dark:bg-grafana-red animate-pulse',
+                    text: 'text-rose-600 dark:text-grafana-red',
+                    accent: 'bg-grafana-red'
+                }
+            };
 
-            const beforeMbps = elUnitBefore.value === 'Gbps' ? rawBefore * conversionFactor : rawBefore;
-            const duringMbps = elUnitDuring.value === 'Gbps' ? rawDuring * conversionFactor : rawDuring;
+            const s = styles[type] || styles.idle;
+            elStatusBadge.className = `inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border ${s.badge}`;
+            elStatusDot.className = `w-2 h-2 rounded-full ${s.dot}`;
+            elStatusText.textContent = label;
+
+            elResImpact.className = `text-5xl sm:text-6xl font-mono font-bold tracking-tight ${s.text}`;
+            elImpactAccent.className = `absolute top-0 left-0 right-0 h-1 ${s.accent}`;
+        }
+
+        function calculate() {
+            const rawBefore = parseFloat(elValBefore.value);
+            const rawDuring = parseFloat(elValDuring.value);
+
+            const safeBefore = Number.isFinite(rawBefore) && rawBefore >= 0 ? rawBefore : 0;
+            const safeDuring = Number.isFinite(rawDuring) && rawDuring >= 0 ? rawDuring : 0;
+
+            const beforeMbps = elUnitBefore.value === 'Gbps' ? safeBefore * conversionFactor : safeBefore;
+            const duringMbps = elUnitDuring.value === 'Gbps' ? safeDuring * conversionFactor : safeDuring;
 
             if (beforeMbps <= 0) {
                 elResImpact.textContent = "0,00%";
@@ -494,84 +532,40 @@
             const impactPercent = (dropMbps / beforeMbps) * 100;
             const remainingPercent = (duringMbps / beforeMbps) * 100;
 
-            // Tampilkan Nilai Numerik
             elResImpact.textContent = formatNumber(impactPercent, 2) + "%";
             elResRemaining.textContent = formatNumber(remainingPercent, 2) + "%";
             elResDropMbps.textContent = formatNumber(dropMbps, 2);
             elResDropGbps.textContent = formatNumber(dropGbps, 3);
 
-            // Atur Warna & Status Berdasarkan Tingkat Impact
-            if (impactPercent <= 0) {
-                // Tidak ada penurunan / justru naik
-                elResImpact.className = "text-5xl sm:text-6xl font-mono font-bold text-grafana-green tracking-tight";
-                elImpactAccent.className = "absolute top-0 left-0 right-0 h-1 bg-grafana-green";
-                elResMessage.textContent = impactPercent < 0 
-                    ? "Traffic saat hujan lebih tinggi daripada baseline."
-                    : "Tidak ada penurunan traffic (0% impact).";
-                updateStatusBadge("normal", "Normal / Aman");
-            } else if (impactPercent < 15) {
-                elResImpact.className = "text-5xl sm:text-6xl font-mono font-bold text-grafana-yellow tracking-tight";
-                elImpactAccent.className = "absolute top-0 left-0 right-0 h-1 bg-grafana-yellow";
-                elResMessage.textContent = "Degradasi ringan, layanan satelit masih dalam batas wajar.";
-                updateStatusBadge("low", "Impact Ringan");
-            } else if (impactPercent < 35) {
-                elResImpact.className = "text-5xl sm:text-6xl font-mono font-bold text-grafana-orange tracking-tight";
-                elImpactAccent.className = "absolute top-0 left-0 right-0 h-1 bg-grafana-orange";
-                elResMessage.textContent = "Degradasi sedang akibat redaman hujan (rain fade).";
-                updateStatusBadge("medium", "Impact Sedang");
+            if (dropMbps < 0) {
+                updateStatusBadge("ok", "Traffic Naik");
+                elResMessage.textContent = "Traffic saat hujan lebih tinggi dibanding baseline yang diinput.";
+            } else if (impactPercent === 0) {
+                updateStatusBadge("ok", "Normal / No Impact");
+                elResMessage.textContent = "Tidak ada penurunan traffic akibat hujan.";
+            } else if (impactPercent < 20) {
+                updateStatusBadge("ok", "Impact Ringan");
+                elResMessage.textContent = "Penurunan traffic masih dalam batas ringan.";
+            } else if (impactPercent < 40) {
+                updateStatusBadge("warn", "Impact Sedang");
+                elResMessage.textContent = "Terjadi degradasi moderat; pantau SNR/ACM dan kualitas link.";
             } else {
-                elResImpact.className = "text-5xl sm:text-6xl font-mono font-bold text-grafana-red tracking-tight";
-                elImpactAccent.className = "absolute top-0 left-0 right-0 h-1 bg-grafana-red";
-                elResMessage.textContent = "Traffic mengalami degradasi signifikan saat hujan dibanding baseline.";
                 updateStatusBadge("high", "Impact Tinggi");
+                elResMessage.textContent = "Traffic mengalami degradasi signifikan saat hujan dibanding baseline.";
             }
 
-            // Update Visualisasi Bar
+            const clampedRemainingPct = Math.max(0, Math.min(100, (duringMbps / beforeMbps) * 100));
+            const clampedDropPct = Math.max(0, Math.min(100, (dropMbps / beforeMbps) * 100));
+
             elBarBefore.style.width = "100%";
+            elBarDuring.style.width = clampedRemainingPct + "%";
+            elBarDropOverlay.style.width = clampedDropPct + "%";
+
             elBarBeforeLabel.textContent = `${formatNumber(beforeMbps, 2)} Mb/s (100%)`;
-
-            if (duringMbps <= beforeMbps) {
-                const safeDuringWidth = Math.max(0, remainingPercent);
-                const safeDropWidth = Math.max(0, impactPercent);
-                elBarDuring.style.width = `${safeDuringWidth}%`;
-                elBarDropOverlay.style.width = `${safeDropWidth}%`;
-                elBarDropOverlay.style.display = safeDropWidth > 0 ? "flex" : "none";
-                elBarDropText.textContent = safeDropWidth > 12 ? `-${formatNumber(impactPercent, 2)}%` : "";
-            } else {
-                elBarDuring.style.width = "100%";
-                elBarDropOverlay.style.width = "0%";
-                elBarDropOverlay.style.display = "none";
-            }
-
             elBarDuringLabel.textContent = `${formatNumber(duringMbps, 2)} Mb/s (${formatNumber(remainingPercent, 2)}%)`;
+            elBarDropText.textContent = clampedDropPct >= 8 ? `${dropMbps >= 0 ? '-' : '+'}${formatNumber(Math.abs(impactPercent), 2)}%` : "";
         }
 
-        // Update Badge Status Header
-        function updateStatusBadge(level, text) {
-            elStatusText.textContent = text;
-            let baseClasses = "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold border ";
-            let dotClasses = "w-2 h-2 rounded-full ";
-
-            if (level === "high") {
-                elStatusBadge.className = baseClasses + "bg-grafana-red/15 text-grafana-red border-grafana-red/30";
-                dotClasses += "bg-grafana-red animate-pulse";
-            } else if (level === "medium") {
-                elStatusBadge.className = baseClasses + "bg-grafana-orange/15 text-grafana-orange border-grafana-orange/30";
-                dotClasses += "bg-grafana-orange";
-            } else if (level === "low") {
-                elStatusBadge.className = baseClasses + "bg-grafana-yellow/15 text-grafana-yellow border-grafana-yellow/30";
-                dotClasses += "bg-grafana-yellow";
-            } else if (level === "normal") {
-                elStatusBadge.className = baseClasses + "bg-grafana-green/15 text-grafana-green border-grafana-green/30";
-                dotClasses += "bg-grafana-green";
-            } else {
-                elStatusBadge.className = baseClasses + "bg-grafana-panelHover text-grafana-muted border-grafana-border";
-                dotClasses += "bg-grafana-muted";
-            }
-            elStatusBadge.querySelector('span').className = dotClasses;
-        }
-
-        // Reset ke Nilai Default
         function resetCalculator() {
             elValBefore.value = "1";
             elUnitBefore.value = "Gbps";
@@ -580,70 +574,76 @@
             setConversion(1000);
         }
 
-        // Salin Ringkasan Laporan ke Clipboard
-        function copyReport() {
-            const rawBefore = parseFloat(elValBefore.value) || 0;
-            const rawDuring = parseFloat(elValDuring.value) || 0;
-            const beforeUnitLabel = elUnitBefore.value === 'Gbps' ? 'Gb/s' : 'Mb/s';
-            const duringUnitLabel = elUnitDuring.value === 'Gbps' ? 'Gb/s' : 'Mb/s';
-            const basisLabel = conversionFactor === 1000 ? 'Desimal (1 Gb/s = 1.000 Mb/s)' : 'Biner (1 Gb/s = 1.024 Mb/s)';
-
-            const reportText = `*LAPORAN IMPACT RAIN FADE SATELIT*\n` +
-                `--------------------------------\n` +
-                `• Traffic Sebelum Hujan : ${formatNumber(rawBefore, 2)} ${beforeUnitLabel}\n` +
-                `• Traffic Saat Hujan    : ${formatNumber(rawDuring, 2)} ${duringUnitLabel}\n` +
-                `• Kapasitas Hilang      : ${elResDropMbps.textContent} Mb/s (${elResDropGbps.textContent} Gb/s)\n` +
-                `• Persentase Impact     : *${elResImpact.textContent}*\n` +
-                `• Traffic Bertahan      : ${elResRemaining.textContent}\n` +
-                `• Standar Konversi      : ${basisLabel}\n` +
-                `--------------------------------\n` +
-                ;
-
-            const copyHelper = document.getElementById('copyHelper');
-            copyHelper.value = reportText;
-            copyHelper.select();
-            copyHelper.setSelectionRange(0, 99999);
-
-            try {
-                document.execCommand('copy');
-                showToast();
-            } catch (err) {
-                console.error('Gagal menyalin teks:', err);
-            }
-        }
-
-        // Tampilkan Toast Notifikasi
-        function showToast() {
+        function showToast(message) {
             const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = message;
+
             toast.classList.remove('translate-y-20', 'opacity-0');
             toast.classList.add('translate-y-0', 'opacity-100');
-            
-            setTimeout(() => {
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
                 toast.classList.remove('translate-y-0', 'opacity-100');
                 toast.classList.add('translate-y-20', 'opacity-0');
-            }, 2500);
+            }, 2600);
         }
 
-        // Pasang Event Listener Real-time
-        elValBefore.addEventListener('input', calculate);
-        elUnitBefore.addEventListener('change', calculate);
-        elValDuring.addEventListener('input', calculate);
-        elUnitDuring.addEventListener('change', calculate);
+        function copyReport() {
+            const beforeText = `${elValBefore.value || 0} ${elUnitBefore.options[elUnitBefore.selectedIndex].text}`;
+            const duringText = `${elValDuring.value || 0} ${elUnitDuring.options[elUnitDuring.selectedIndex].text}`;
+            const report = [
+                `Laporan Rain Fade Impact`,
+                `- Sebelum Hujan: ${beforeText}`,
+                `- Saat Hujan: ${duringText}`,
+                `- Basis Konversi: ${conversionFactor}`,
+                `- Impact (Penurunan): ${elResImpact.textContent}`,
+                `- Traffic Bertahan: ${elResRemaining.textContent}`,
+                `- Kapasitas Hilang: ${elResDropMbps.textContent} Mb/s (${elResDropGbps.textContent} Gb/s)`,
+                `- Status: ${elStatusText.textContent}`
+            ].join('\n');
 
-        // Muat preferensi tema tersimpan (default Dark Mode)
-        try {
-            const savedTheme = localStorage.getItem('rainfade-theme');
-            if (savedTheme === 'light') {
-                document.documentElement.classList.remove('dark');
-                updateThemeUI(false);
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(report)
+                    .then(() => showToast('Ringkasan laporan berhasil disalin!'))
+                    .catch(() => fallbackCopy(report));
             } else {
-                document.documentElement.classList.add('dark');
-                updateThemeUI(true);
+                fallbackCopy(report);
             }
-        } catch (e) {}
+        }
 
-        // Jalankan kalkulasi awal saat halaman dimuat
-        calculate();
+        function fallbackCopy(text) {
+            const helper = document.getElementById('copyHelper');
+            helper.value = text;
+            helper.select();
+            try {
+                document.execCommand('copy');
+                showToast('Ringkasan laporan berhasil disalin!');
+            } catch (e) {
+                showToast('Gagal menyalin otomatis.');
+            }
+        }
+
+        [elValBefore, elUnitBefore, elValDuring, elUnitDuring].forEach(el => {
+            el.addEventListener('input', calculate);
+            el.addEventListener('change', calculate);
+        });
+
+        (function init() {
+            let isDark = true;
+            try {
+                const saved = localStorage.getItem('rainfade-theme');
+                if (saved === 'light') {
+                    isDark = false;
+                } else if (saved === 'dark') {
+                    isDark = true;
+                }
+            } catch (e) {}
+
+            document.documentElement.classList.toggle('dark', isDark);
+            updateThemeUI(isDark);
+            calculate();
+        })();
     </script>
 </body>
 </html>
