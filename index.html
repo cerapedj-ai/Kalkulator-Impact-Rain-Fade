@@ -46,13 +46,19 @@
             height: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #111217;
+            background: transparent;
         }
         ::-webkit-scrollbar-thumb {
-            background: #2c3235;
+            background: #94a3b8;
             border-radius: 4px;
         }
-        ::-webkit-scrollbar-thumb:hover {
+        .dark ::-webkit-scrollbar-track {
+            background: #111217;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #2c3235;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
             background: #3e454a;
         }
         
@@ -67,13 +73,13 @@
         }
     </style>
 </head>
-<body class="bg-grafana-bg text-grafana-text font-sans min-h-screen antialiased selection:bg-grafana-blue selection:text-white">
+<body class="bg-slate-100 dark:bg-grafana-bg text-slate-800 dark:text-grafana-text font-sans min-h-screen antialiased transition-colors duration-200 selection:bg-grafana-blue selection:text-white">
 
     <!-- Container Utama -->
     <div class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
         
         <!-- Header Dashboard -->
-        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-grafana-border">
+        <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200 dark:border-grafana-border">
             <div class="flex items-center gap-3">
                 <div class="w-10 h-10 rounded-lg bg-grafana-orange/15 border border-grafana-orange/30 flex items-center justify-center text-grafana-orange shrink-0">
                     <!-- Ikon Antena Satelit -->
@@ -82,13 +88,33 @@
                     </svg>
                 </div>
                 <div>
-                    <h1 class="text-lg sm:text-xl font-bold text-white tracking-tight">Kalkulator Impact Rain Fade</h1>
-                    <p class="text-xs sm:text-sm text-grafana-muted">Monitoring Penurunan Traffic & Kapasitas Antena Satelit</p>
+                    <h1 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">Kalkulator Impact Rain Fade</h1>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-grafana-muted">
+                        Monitoring Penurunan Traffic Antena Satelit &bull; <span class="font-medium text-grafana-blue">Creator: Khairul</span>
+                    </p>
                 </div>
             </div>
             
-            <!-- Status Badge & Timestamp -->
+            <!-- Status Badge & Toggle Tema -->
             <div class="flex items-center gap-3 self-start sm:self-auto">
+                <button
+                    type="button"
+                    id="themeToggle"
+                    onclick="toggleTheme()"
+                    title="Ganti Tema Terang / Gelap"
+                    class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-grafana-panel border border-slate-300 dark:border-grafana-border text-slate-700 dark:text-grafana-text hover:bg-slate-50 dark:hover:bg-grafana-panelHover transition-colors shadow-sm"
+                >
+                    <!-- Ikon Matahari (tampil di Dark Mode untuk pindah ke Light) -->
+                    <svg id="iconSun" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z" />
+                    </svg>
+                    <!-- Ikon Bulan (tampil di Light Mode untuk pindah ke Dark) -->
+                    <svg id="iconMoon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-600 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                    <span id="themeLabel">Terang</span>
+                </button>
+
                 <div id="statusBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold bg-grafana-red/15 text-grafana-red border border-grafana-red/30">
                     <span class="w-2 h-2 rounded-full bg-grafana-red animate-pulse"></span>
                     <span id="statusText">Impact Tinggi</span>
@@ -103,22 +129,22 @@
             <div class="lg:col-span-5 flex flex-col gap-5">
                 
                 <!-- Panel Form Input -->
-                <div class="bg-grafana-panel border border-grafana-border rounded-xl p-5 shadow-lg">
+                <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-5 shadow-sm dark:shadow-lg transition-colors">
                     <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-sm font-semibold text-white uppercase tracking-wider flex items-center gap-2">
+                        <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
                             <span class="w-1.5 h-4 bg-grafana-blue rounded-full"></span>
                             Parameter Traffic
                         </h2>
-                        <span class="text-[11px] font-mono text-grafana-muted bg-grafana-bg px-2 py-0.5 rounded border border-grafana-border">Real-time</span>
+                        <span class="text-[11px] font-mono text-slate-500 dark:text-grafana-muted bg-slate-100 dark:bg-grafana-bg px-2 py-0.5 rounded border border-slate-200 dark:border-grafana-border">Real-time</span>
                     </div>
 
                     <div class="space-y-4">
                         <!-- Input Sebelum Hujan -->
                         <div>
-                            <label for="valBefore" class="block text-xs font-medium text-grafana-muted mb-1.5">
-                                Sebelum Hujan <span class="text-grafana-text/60">(Baseline / Tertinggi)</span>
+                            <label for="valBefore" class="block text-xs font-medium text-slate-600 dark:text-grafana-muted mb-1.5">
+                                Sebelum Hujan <span class="text-slate-400 dark:text-grafana-text/60">(Baseline / Normal)</span>
                             </label>
-                            <div class="flex rounded-lg overflow-hidden border border-grafana-border focus-within:border-grafana-green focus-within:ring-1 focus-within:ring-grafana-green bg-grafana-bg transition-colors">
+                            <div class="flex rounded-lg overflow-hidden border border-slate-300 dark:border-grafana-border focus-within:border-grafana-green focus-within:ring-1 focus-within:ring-grafana-green bg-slate-50 dark:bg-grafana-bg transition-colors">
                                 <input 
                                     type="number" 
                                     id="valBefore" 
@@ -126,11 +152,11 @@
                                     min="0"
                                     value="1" 
                                     placeholder="0"
-                                    class="w-full bg-transparent px-3.5 py-2.5 text-white font-mono text-base focus:outline-none"
+                                    class="w-full bg-transparent px-3.5 py-2.5 text-slate-900 dark:text-white font-mono text-base focus:outline-none"
                                 >
                                 <select 
                                     id="unitBefore" 
-                                    class="bg-grafana-panelHover text-grafana-green font-mono text-sm font-semibold px-3 py-2.5 border-l border-grafana-border focus:outline-none cursor-pointer"
+                                    class="bg-slate-200/70 dark:bg-grafana-panelHover text-emerald-700 dark:text-grafana-green font-mono text-sm font-semibold px-3 py-2.5 border-l border-slate-300 dark:border-grafana-border focus:outline-none cursor-pointer"
                                 >
                                     <option value="Gbps" selected>Gb/s</option>
                                     <option value="Mbps">Mb/s</option>
@@ -140,10 +166,10 @@
 
                         <!-- Input Saat Hujan -->
                         <div>
-                            <label for="valDuring" class="block text-xs font-medium text-grafana-muted mb-1.5">
-                                Saat Hujan <span class="text-grafana-text/60">(Terendah / Mean)</span>
+                            <label for="valDuring" class="block text-xs font-medium text-slate-600 dark:text-grafana-muted mb-1.5">
+                                Saat Hujan <span class="text-slate-400 dark:text-grafana-text/60">(Degraded / Peak Rain)</span>
                             </label>
-                            <div class="flex rounded-lg overflow-hidden border border-grafana-border focus-within:border-grafana-orange focus-within:ring-1 focus-within:ring-grafana-orange bg-grafana-bg transition-colors">
+                            <div class="flex rounded-lg overflow-hidden border border-slate-300 dark:border-grafana-border focus-within:border-grafana-orange focus-within:ring-1 focus-within:ring-grafana-orange bg-slate-50 dark:bg-grafana-bg transition-colors">
                                 <input 
                                     type="number" 
                                     id="valDuring" 
@@ -151,11 +177,11 @@
                                     min="0"
                                     value="589" 
                                     placeholder="0"
-                                    class="w-full bg-transparent px-3.5 py-2.5 text-white font-mono text-base focus:outline-none"
+                                    class="w-full bg-transparent px-3.5 py-2.5 text-slate-900 dark:text-white font-mono text-base focus:outline-none"
                                 >
                                 <select 
                                     id="unitDuring" 
-                                    class="bg-grafana-panelHover text-grafana-orange font-mono text-sm font-semibold px-3 py-2.5 border-l border-grafana-border focus:outline-none cursor-pointer"
+                                    class="bg-slate-200/70 dark:bg-grafana-panelHover text-orange-600 dark:text-grafana-orange font-mono text-sm font-semibold px-3 py-2.5 border-l border-slate-300 dark:border-grafana-border focus:outline-none cursor-pointer"
                                 >
                                     <option value="Gbps">Gb/s</option>
                                     <option value="Mbps" selected>Mb/s</option>
@@ -164,14 +190,14 @@
                         </div>
 
                         <!-- Pilihan Standar Konversi -->
-                        <div class="pt-2 border-t border-grafana-border/60">
-                            <label class="block text-xs font-medium text-grafana-muted mb-2">Standar Konversi Satuan</label>
+                        <div class="pt-2 border-t border-slate-200 dark:border-grafana-border/60">
+                            <label class="block text-xs font-medium text-slate-600 dark:text-grafana-muted mb-2">Standar Konversi Satuan</label>
                             <div class="grid grid-cols-2 gap-2">
                                 <button 
                                     type="button" 
                                     id="btnDecimal"
                                     onclick="setConversion(1000)"
-                                    class="px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-white"
+                                    class="px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white"
                                 >
                                     <span class="font-semibold">Desimal Jaringan</span>
                                     <span class="font-mono text-[10px] opacity-80">1 Gb/s = 1.000 Mb/s</span>
@@ -180,7 +206,7 @@
                                     type="button" 
                                     id="btnBinary"
                                     onclick="setConversion(1024)"
-                                    class="px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-bg border-grafana-border text-grafana-muted hover:border-grafana-muted"
+                                    class="px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted hover:border-slate-400 dark:hover:border-grafana-muted"
                                 >
                                     <span class="font-semibold">Biner</span>
                                     <span class="font-mono text-[10px] opacity-80">1 Gb/s = 1.024 Mb/s</span>
@@ -190,11 +216,11 @@
                     </div>
 
                     <!-- Tombol Aksi -->
-                    <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-grafana-border">
+                    <div class="grid grid-cols-2 gap-3 mt-5 pt-4 border-t border-slate-200 dark:border-grafana-border">
                         <button 
                             type="button" 
                             onclick="resetCalculator()"
-                            class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-grafana-bg hover:bg-grafana-panelHover border border-grafana-border text-sm font-medium text-grafana-text transition-colors active:scale-[0.98]"
+                            class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-slate-100 dark:bg-grafana-bg hover:bg-slate-200 dark:hover:bg-grafana-panelHover border border-slate-300 dark:border-grafana-border text-sm font-medium text-slate-700 dark:text-grafana-text transition-colors active:scale-[0.98]"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -215,14 +241,14 @@
                 </div>
 
                 <!-- Panel Info Rumus -->
-                <div class="bg-grafana-panel border border-grafana-border rounded-xl p-4 text-xs text-grafana-muted">
-                    <div class="font-semibold text-grafana-text mb-1 flex items-center gap-1.5">
+                <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-4 text-xs text-slate-500 dark:text-grafana-muted shadow-sm dark:shadow-none transition-colors">
+                    <div class="font-semibold text-slate-800 dark:text-grafana-text mb-1 flex items-center gap-1.5">
                         <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-grafana-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                         Rumus Perhitungan:
                     </div>
-                    <div class="font-mono bg-grafana-bg p-2.5 rounded-lg border border-grafana-border/70 text-[11px] text-center text-grafana-text/90">
+                    <div class="font-mono bg-slate-100 dark:bg-grafana-bg p-2.5 rounded-lg border border-slate-200 dark:border-grafana-border/70 text-[11px] text-center text-slate-700 dark:text-grafana-text/90">
                         Impact (%) = ((Sebelum - Saat Hujan) / Sebelum) × 100%
                     </div>
                 </div>
@@ -236,70 +262,70 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                     
                     <!-- Impact / Penurunan (%) -->
-                    <div class="sm:col-span-2 bg-grafana-panel border border-grafana-border rounded-xl p-5 flex flex-col justify-between relative overflow-hidden">
+                    <div class="sm:col-span-2 bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-5 flex flex-col justify-between relative overflow-hidden shadow-sm dark:shadow-none transition-colors">
                         <div id="impactAccent" class="absolute top-0 left-0 right-0 h-1 bg-grafana-red"></div>
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-semibold text-grafana-muted uppercase tracking-wider">Persentase Impact (Penurunan)</span>
-                            <span id="conversionLabel" class="text-[10px] font-mono text-grafana-muted bg-grafana-bg px-2 py-0.5 rounded border border-grafana-border">Basis 1000</span>
+                            <span class="text-xs font-semibold text-slate-500 dark:text-grafana-muted uppercase tracking-wider">Persentase Impact (Penurunan)</span>
+                            <span id="conversionLabel" class="text-[10px] font-mono text-slate-500 dark:text-grafana-muted bg-slate-100 dark:bg-grafana-bg px-2 py-0.5 rounded border border-slate-200 dark:border-grafana-border">Basis 1000</span>
                         </div>
                         <div class="my-3 flex items-baseline gap-2">
-                            <span id="resImpact" class="text-5xl sm:text-6xl font-mono font-bold text-grafana-red tracking-tight">41.10%</span>
+                            <span id="resImpact" class="text-5xl sm:text-6xl font-mono font-bold text-grafana-red tracking-tight">41,10%</span>
                         </div>
-                        <p id="resMessage" class="text-xs text-grafana-muted">
+                        <p id="resMessage" class="text-xs text-slate-500 dark:text-grafana-muted">
                             Traffic mengalami degradasi signifikan saat hujan dibanding baseline.
                         </p>
                     </div>
 
                     <!-- Traffic Tersisa (%) -->
-                    <div class="bg-grafana-panel border border-grafana-border rounded-xl p-5 flex flex-col justify-between relative overflow-hidden">
+                    <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-5 flex flex-col justify-between relative overflow-hidden shadow-sm dark:shadow-none transition-colors">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-grafana-green"></div>
-                        <span class="text-xs font-semibold text-grafana-muted uppercase tracking-wider">Traffic Bertahan</span>
+                        <span class="text-xs font-semibold text-slate-500 dark:text-grafana-muted uppercase tracking-wider">Traffic Bertahan</span>
                         <div class="my-3">
-                            <span id="resRemaining" class="text-3xl sm:text-4xl font-mono font-bold text-grafana-green tracking-tight">58.90%</span>
+                            <span id="resRemaining" class="text-3xl sm:text-4xl font-mono font-bold text-emerald-600 dark:text-grafana-green tracking-tight">58,90%</span>
                         </div>
-                        <span class="text-xs text-grafana-muted">Sisa kapasitas aktif</span>
+                        <span class="text-xs text-slate-500 dark:text-grafana-muted">Sisa kapasitas aktif</span>
                     </div>
                 </div>
 
                 <!-- Panel Detail Kapasitas Hilang (Drop) -->
                 <div class="grid grid-cols-2 gap-4">
-                    <div class="bg-grafana-panel border border-grafana-border rounded-xl p-4">
-                        <span class="text-xs font-medium text-grafana-muted block mb-1">Kapasitas Hilang (Mb/s)</span>
+                    <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-4 shadow-sm dark:shadow-none transition-colors">
+                        <span class="text-xs font-medium text-slate-500 dark:text-grafana-muted block mb-1">Kapasitas Hilang (Mb/s)</span>
                         <div class="flex items-baseline gap-1.5">
-                            <span id="resDropMbps" class="text-xl sm:text-2xl font-mono font-bold text-grafana-orange">411</span>
-                            <span class="text-xs font-mono text-grafana-muted">Mb/s</span>
+                            <span id="resDropMbps" class="text-xl sm:text-2xl font-mono font-bold text-orange-600 dark:text-grafana-orange">411</span>
+                            <span class="text-xs font-mono text-slate-500 dark:text-grafana-muted">Mb/s</span>
                         </div>
                     </div>
-                    <div class="bg-grafana-panel border border-grafana-border rounded-xl p-4">
-                        <span class="text-xs font-medium text-grafana-muted block mb-1">Kapasitas Hilang (Gb/s)</span>
+                    <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-4 shadow-sm dark:shadow-none transition-colors">
+                        <span class="text-xs font-medium text-slate-500 dark:text-grafana-muted block mb-1">Kapasitas Hilang (Gb/s)</span>
                         <div class="flex items-baseline gap-1.5">
-                            <span id="resDropGbps" class="text-xl sm:text-2xl font-mono font-bold text-grafana-orange">0.411</span>
-                            <span class="text-xs font-mono text-grafana-muted">Gb/s</span>
+                            <span id="resDropGbps" class="text-xl sm:text-2xl font-mono font-bold text-orange-600 dark:text-grafana-orange">0,411</span>
+                            <span class="text-xs font-mono text-slate-500 dark:text-grafana-muted">Gb/s</span>
                         </div>
                     </div>
                 </div>
 
                 <!-- Panel Visualisasi Grafik Batang Perbandingan -->
-                <div class="bg-grafana-panel border border-grafana-border rounded-xl p-5 flex-1 flex flex-col justify-between">
+                <div class="bg-white dark:bg-grafana-panel border border-slate-200 dark:border-grafana-border rounded-xl p-5 flex-1 flex flex-col justify-between shadow-sm dark:shadow-none transition-colors">
                     <div class="flex items-center justify-between mb-4">
-                        <h2 class="text-sm font-semibold text-white uppercase tracking-wider flex items-center gap-2">
+                        <h2 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-2">
                             <span class="w-1.5 h-4 bg-grafana-orange rounded-full"></span>
                             Perbandingan Traffic
                         </h2>
-                        <span class="text-xs font-mono text-grafana-muted">Skala Relatif</span>
+                        <span class="text-xs font-mono text-slate-500 dark:text-grafana-muted">Skala Relatif</span>
                     </div>
 
                     <div class="space-y-5 my-auto">
                         <!-- Bar Sebelum Hujan -->
                         <div>
                             <div class="flex justify-between text-xs mb-1.5">
-                                <span class="font-medium text-white flex items-center gap-2">
+                                <span class="font-medium text-slate-800 dark:text-white flex items-center gap-2">
                                     <span class="w-2.5 h-2.5 rounded-sm bg-grafana-green"></span>
                                     Sebelum Hujan (Baseline)
                                 </span>
-                                <span id="barBeforeLabel" class="font-mono text-grafana-green font-semibold">1.000 Mb/s (100%)</span>
+                                <span id="barBeforeLabel" class="font-mono text-emerald-700 dark:text-grafana-green font-semibold">1.000 Mb/s (100%)</span>
                             </div>
-                            <div class="w-full h-7 bg-grafana-bg rounded-md overflow-hidden border border-grafana-border p-0.5">
+                            <div class="w-full h-7 bg-slate-100 dark:bg-grafana-bg rounded-md overflow-hidden border border-slate-200 dark:border-grafana-border p-0.5">
                                 <div id="barBefore" class="h-full bg-gradient-to-r from-emerald-600 to-grafana-green rounded-sm transition-all duration-300" style="width: 100%;"></div>
                             </div>
                         </div>
@@ -307,23 +333,23 @@
                         <!-- Bar Saat Hujan -->
                         <div>
                             <div class="flex justify-between text-xs mb-1.5">
-                                <span class="font-medium text-white flex items-center gap-2">
+                                <span class="font-medium text-slate-800 dark:text-white flex items-center gap-2">
                                     <span class="w-2.5 h-2.5 rounded-sm bg-grafana-orange"></span>
                                     Saat Hujan (Tersisa)
                                 </span>
-                                <span id="barDuringLabel" class="font-mono text-grafana-orange font-semibold">589 Mb/s (58.90%)</span>
+                                <span id="barDuringLabel" class="font-mono text-orange-600 dark:text-grafana-orange font-semibold">589 Mb/s (58,90%)</span>
                             </div>
-                            <div class="w-full h-7 bg-grafana-bg rounded-md overflow-hidden border border-grafana-border p-0.5 flex">
+                            <div class="w-full h-7 bg-slate-100 dark:bg-grafana-bg rounded-md overflow-hidden border border-slate-200 dark:border-grafana-border p-0.5 flex">
                                 <div id="barDuring" class="h-full bg-gradient-to-r from-orange-600 to-grafana-orange rounded-l-sm transition-all duration-300" style="width: 58.9%;"></div>
-                                <div id="barDropOverlay" class="h-full bg-grafana-red/25 border-l border-grafana-red/60 transition-all duration-300 flex items-center justify-center overflow-hidden" style="width: 41.1%;">
-                                    <span id="barDropText" class="text-[10px] font-mono font-bold text-grafana-red whitespace-nowrap px-1">-41.10%</span>
+                                <div id="barDropOverlay" class="h-full bg-grafana-red/20 border-l border-grafana-red/60 transition-all duration-300 flex items-center justify-center overflow-hidden" style="width: 41.1%;">
+                                    <span id="barDropText" class="text-[10px] font-mono font-bold text-grafana-red whitespace-nowrap px-1">-41,10%</span>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Legenda Bawah -->
-                    <div class="mt-5 pt-3 border-t border-grafana-border/60 flex flex-wrap gap-4 text-[11px] text-grafana-muted">
+                    <div class="mt-5 pt-3 border-t border-slate-200 dark:border-grafana-border/60 flex flex-wrap gap-4 text-[11px] text-slate-500 dark:text-grafana-muted">
                         <div class="flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 rounded-sm bg-grafana-green"></span> Normal
                         </div>
@@ -331,7 +357,7 @@
                             <span class="w-2.5 h-2.5 rounded-sm bg-grafana-orange"></span> Bertahan
                         </div>
                         <div class="flex items-center gap-1.5">
-                            <span class="w-2.5 h-2.5 rounded-sm bg-grafana-red/40 border border-grafana-red/60"></span> Kapasitas Hilang (Drop)
+                            <span class="w-2.5 h-2.5 rounded-sm bg-grafana-red/30 border border-grafana-red/60"></span> Kapasitas Hilang (Drop)
                         </div>
                     </div>
                 </div>
@@ -340,14 +366,14 @@
         </div>
 
         <!-- Footer -->
-        <footer class="mt-8 text-center text-xs text-grafana-muted">
-            Satelit Monitoring Utility &bull; Kalkulator Impact Rain Fade Real-time
+        <footer class="mt-8 pt-4 border-t border-slate-200 dark:border-grafana-border/60 text-center text-xs text-slate-500 dark:text-grafana-muted">
+            Satelit Monitoring Utility &bull; Kalkulator Impact Rain Fade Real-time &bull; <strong class="text-slate-700 dark:text-grafana-text">Dibuat oleh Khairul</strong>
         </footer>
     </div>
 
     <!-- Toast Notifikasi Salin Laporan -->
     <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-grafana-panel border border-grafana-green/50 text-white px-4 py-3 rounded-lg shadow-2xl flex items-center gap-2.5 text-sm font-medium">
+        <div class="bg-white dark:bg-grafana-panel border border-grafana-green/50 text-slate-800 dark:text-white px-4 py-3 rounded-lg shadow-2xl flex items-center gap-2.5 text-sm font-medium">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-grafana-green" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
             </svg>
@@ -388,6 +414,32 @@
         const elBarDuringLabel = document.getElementById('barDuringLabel');
         const elBarDropText = document.getElementById('barDropText');
 
+        // Toggle Tema Terang / Gelap
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            updateThemeUI(isDark);
+            try {
+                localStorage.setItem('rainfade-theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+        }
+
+        function updateThemeUI(isDark) {
+            const iconSun = document.getElementById('iconSun');
+            const iconMoon = document.getElementById('iconMoon');
+            const themeLabel = document.getElementById('themeLabel');
+
+            if (isDark) {
+                iconSun.classList.remove('hidden');
+                iconMoon.classList.add('hidden');
+                themeLabel.textContent = 'Terang';
+            } else {
+                iconSun.classList.add('hidden');
+                iconMoon.classList.remove('hidden');
+                themeLabel.textContent = 'Gelap';
+            }
+        }
+
         // Format angka lokal Indonesia dengan presisi fleksibel
         function formatNumber(num, maxDecimals = 2) {
             return num.toLocaleString('id-ID', {
@@ -401,12 +453,12 @@
             conversionFactor = factor;
             
             if (factor === 1000) {
-                elBtnDecimal.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-white";
-                elBtnBinary.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-bg border-grafana-border text-grafana-muted hover:border-grafana-muted";
+                elBtnDecimal.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white";
+                elBtnBinary.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted hover:border-slate-400 dark:hover:border-grafana-muted";
                 elConversionLabel.textContent = "Basis 1000";
             } else {
-                elBtnBinary.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-white";
-                elBtnDecimal.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-bg border-grafana-border text-grafana-muted hover:border-grafana-muted";
+                elBtnBinary.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-grafana-blue/15 border-grafana-blue text-slate-900 dark:text-white";
+                elBtnDecimal.className = "px-3 py-2 rounded-lg text-xs font-medium border transition-all text-left flex flex-col gap-0.5 bg-slate-50 dark:bg-grafana-bg border-slate-300 dark:border-grafana-border text-slate-500 dark:text-grafana-muted hover:border-slate-400 dark:hover:border-grafana-muted";
                 elConversionLabel.textContent = "Basis 1024";
             }
 
@@ -544,7 +596,8 @@
                 `• Persentase Impact     : *${elResImpact.textContent}*\n` +
                 `• Traffic Bertahan      : ${elResRemaining.textContent}\n` +
                 `• Standar Konversi      : ${basisLabel}\n` +
-                `--------------------------------`;
+                `--------------------------------\n` +
+                `Dibuat oleh: Khairul`;
 
             const copyHelper = document.getElementById('copyHelper');
             copyHelper.value = reportText;
@@ -576,6 +629,18 @@
         elUnitBefore.addEventListener('change', calculate);
         elValDuring.addEventListener('input', calculate);
         elUnitDuring.addEventListener('change', calculate);
+
+        // Muat preferensi tema tersimpan (default Dark Mode)
+        try {
+            const savedTheme = localStorage.getItem('rainfade-theme');
+            if (savedTheme === 'light') {
+                document.documentElement.classList.remove('dark');
+                updateThemeUI(false);
+            } else {
+                document.documentElement.classList.add('dark');
+                updateThemeUI(true);
+            }
+        } catch (e) {}
 
         // Jalankan kalkulasi awal saat halaman dimuat
         calculate();
